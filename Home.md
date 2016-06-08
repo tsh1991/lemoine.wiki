@@ -1,1 +1,1 @@
-Welcome to the lemoine wiki!
+just to take notes here!
