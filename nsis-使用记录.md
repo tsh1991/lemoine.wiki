@@ -174,3 +174,32 @@ nsODBC::RemoveSysDSN "PostgreSQL Unicode" "DSN="
 可以用来处理软件版本的问题
 
 `VersionInfoParser::checkDepends "JavaJDK (>= 1.7)"`
+
+####textreplace
+
+文字替换
+ ```
+${textreplace::ReplaceInFile} "file1" "file2" "要替换的内容" "想替换成什么呢" "/S=1 /C=1 /AO=1" $6
+${textreplace::Unload}
+ ```
+
+####nsdialog
+
+在自定义页面上定义简单的对话框
+```
+Function nsdatabasePage
+    nsDialogs::Create 1018
+	Pop $DialogValue
+	${If} $DialogValue == error
+		Abort
+	${EndIf}
+	${NSD_CreateLabel} 0 0u 100% 10u "Pleasse input the parameters for the database LemoineGDB in your computer..."
+	Pop $DialogValue
+	${NSD_CreateText} 0 30u 50% -120u "pulsedb"
+	Pop $server
+Function nsdatabasePage	
+Function nsdatabasePageLeave
+
+	${NSD_GetText} $server $3
+FunctionEnd
+```
